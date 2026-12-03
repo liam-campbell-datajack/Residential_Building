@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_residential_regression",
+  "source_file": "code.sas",
+  "source_blob_sha": "ac66c424fff9af5ee9e3166fda22c6caa73a90d7",
+  "source_commit": "be797a604d318d4d88e5bd6f0806af3d77f28fd7",
+  "notes": "code.sas minus the PROC IMPORT and the third PROC REG (which lacks a semicolon after the MODEL options); PROC IMPORT replaced by a DATA step over the first 40 rows of Residential Building.csv inlined as datalines; analysis steps unchanged."
+}

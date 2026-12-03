@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-03T15:44:44.975118Z",
+  "_captured_run_id": "r_cde71b999b5f4e7f9ebdc3c9d1ed1231",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.RESIDENTIAL has 40 observations and 9 variables.",
+    "NOTE: PROC REG: processed 1 job(s) in batch",
+    "NOTE: Output dataset WORK.RESULT written."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

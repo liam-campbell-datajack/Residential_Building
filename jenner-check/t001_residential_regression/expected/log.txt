@@ -1,0 +1,87 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Residential Building.csv, first 40 rows inlined; column names as PROC IMPORT yields them */
+4          data Residential;
+5            infile datalines dsd truncover;
+6            input V_1 V_2 V_3 V_4 V_5 V_6 V_7 V_8 V_10;
+7          datalines;
+48         ;
+49         run;
+NOTE: DATA WORK.RESIDENTIAL
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set WORK.RESIDENTIAL has 40 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50
+51         /*변수명 확인*/
+52         proc contents data=Residential;
+53         run;
+NOTE: PROC CONTENTS data=WORK.RESIDENTIAL
+
+54
+55         /*기술통계량*/
+56         proc means data=Residential;
+57         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+58
+59         /*산점도*/
+60         proc sgscatter data=Residential;
+61         	matrix V_1 V_2 V_3 V_4 V_5 V_6 V_7 V_8 V_10;
+62         run;
+NOTE: PROC SGSCATTER data=WORK.RESIDENTIAL
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg
+63
+64         /*상관계수*/
+65         proc corr data=Residential
+66         	nosimple;
+67         	var V_1 V_2 V_3 V_4 V_5 V_6 V_7 V_8 V_10 ;
+68         run;
+NOTE: PROC CORR data=WORK.RESIDENTIAL
+
+69
+70         /*회귀분석 */
+71         proc reg data=Residential outest=est ;
+72         	model V_10 = V_3 V_8  / vif collin dw;
+73         		output out=result
+74         		cookd = cookd_reg
+75         		dffits = dffits_reg
+76         		covratio = covratio_reg;
+77         	plot rstudent.* pred. / vaxis = -2.5 to 2.5 by 0.5; /*선형성*/
+78         	plot rstudent.*nqq. / noline; /*정규확률그림*/
+79         run;
+80         quit;
+NOTE: PROC REG data=WORK.RESIDENTIAL
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.RESULT written.
+NOTE: OUTEST dataset WORK.EST written with 1 observations.
+81
+82         proc reg data=Residential outest=est ;
+83         	model V_10 = V_3 V_5 V_8  / vif collin dw;
+84         		output out=result
+85         		cookd = cookd_reg
+86         		dffits = dffits_reg
+87         		covratio = covratio_reg;
+88         	plot rstudent.* pred. / vaxis = -2.5 to 2.5 by 0.5; /*선형성*/
+89         	plot rstudent.*nqq. / noline; /*정규확률그림*/
+90         run;
+91         quit;
+NOTE: PROC REG data=WORK.RESIDENTIAL
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.RESULT written.
+NOTE: OUTEST dataset WORK.EST written with 1 observations.
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_plot.svg
+NOTE: ODS plot written: ./ods_output/reg_plot1.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg
+NOTE: ODS plot written: ./ods_output/reg_plot2.svg
+NOTE: ODS plot written: ./ods_output/reg_plot3.svg
